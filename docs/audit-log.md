@@ -461,3 +461,72 @@ Checked, programmatically (Python script parsing every `href`/`src` in `index.ht
 `git status` was clean of any content-file changes when this pass started and stayed that way throughout (read-only link/anchor verification, no edits made), so nothing was skipped for being mid-edit.
 
 **Next pass should pick:** (e) technical hygiene (console errors, alt text, CSS/JS refs) — least-recently checked now (last done 2026-09-25), ahead of (d) stale content (2026-09-26), (b) typos (2026-09-27), and (c) formatting (2026-09-28).
+
+## 2026-10-26 — (e) Technical hygiene (re-check)
+
+Rotation pick per prior pass's note (least-recently checked; last done 2026-09-25). No daily run happened between 2026-09-29 and today — this is the first pass after a roughly month-long gap. `GIT_OPTIONAL_LOCKS=0 git status` at the start showed a clean working tree (only `docs/audit-log.md` carried forward uncommitted entries from prior passes, as usual), so nothing was skipped for being mid-edit. `.git/index.lock` does not exist — no stale-lock issue. The old stranded lock from 2026-09-09 remains parked in `_to_delete/`, untouched (deletion still not permitted in this sandbox).
+
+**Catch-up check first:** reviewed `GIT_OPTIONAL_LOCKS=0 git log --since=2026-09-29` to see what Saumitra changed during the gap — two commits, both 2026-10-03: he removed Poem 61 ("Sangeet") from `book.html` entirely (TOC entry + poem block + `js/poems-data.js` sync) and made an unrelated small edit elsewhere in `book.html`. This is his own creative-content/structural decision, not touched or second-guessed. Confirmed the poem numbering now intentionally skips 61 (1–60, 62–108, 107 poems total) and this is consistent everywhere it's referenced — not something to "fix."
+
+Checked (technical hygiene, from scratch):
+- `<img>` tags site-wide: still just the one (`index.html` cover), still has descriptive `alt` text.
+- All `href`/`src` references across all 9 pages resolve to existing files, including every `book.html#poem-N` cross-link from the 6 story pages — reran a fragment-aware resolver (anchor checks need the `#...` stripped before checking file existence, which an earlier draft of this pass's own script initially got wrong and had to correct) and confirmed zero dangling links or anchors, notably including the links into poems that shifted position after Poem 61's removal.
+- `node --check` on `js/app.js` and `js/poems-data.js` — both parse cleanly.
+- `book.html`'s inline `<script type="application/ld+json">` validated with `json.loads` (not `node --check`, which isn't the right tool for a JSON-LD block) — valid JSON, as were the JSON-LD blocks on all other pages that have one.
+- CSS brace balance: `css/styles.css` (264/264) and `book.html`'s inline `<style>` (191/191) — both still balanced.
+- HTML tag balance (Python `HTMLParser`-based checker) on all 9 pages — all balanced, before and after today's fix.
+- No `TODO`/`FIXME`/`console.log`/`debugger` leftovers anywhere.
+- `lang` attributes still correct on all pages (`en` except `book.html`'s `hi`).
+- Re-ran the CSS-class-usage cross-check from 2026-09-25/09-28; the long list of apparent "orphans" it first produced was a false positive — most are classes `app.js` writes into dynamically-rendered markup (`featured-card`, `mood-card`, `path-card`, `reader-*`, `comments-*`, `transliteration-*`, `is-open`, `is-selected`, etc., confirmed present in `js/app.js`) rather than static `class="..."` attributes, plus some regex false-matches on CSS decimal values like `.2s`/`.4vw` in transition/animation shorthand. The one genuine orphan class, `closing-note`, is still there (same as every prior pass since 2026-09-09) — still not touched, for the same reason as before (zero visible effect, `page-half` on the same element supplies all real styling, feels more "restructure" than "mechanical fix").
+
+**Fixed:** One stray leftover HTML comment, `<!-- Poem 61 -->`, left behind in `book.html` from Saumitra's 2026-10-03 removal of that poem — the div was deleted but the preceding marker comment wasn't, leaving a dangling comment pointing at nothing between Poem 60's closing `</div>` and the `<!-- Poem 62 -->` comment. Zero content/rendering impact either way (it's invisible in a rendered page), but it's a one-line, unambiguous, purely mechanical cleanup — no poem/prose text touched, just a dev comment with no referent. Verified via `git diff` that the change is exactly that one line, re-ran the HTML tag-balance check and the poem-block count (still 107) after the edit to confirm nothing else shifted, and left `git status` showing only `book.html` modified (1 deletion) plus this log entry.
+
+**Still outstanding from prior passes (different rotation categories, untouched today):**
+1. Mislabeled `ambients` inline-script comments in `book.html` (flagged 2026-09-09, code-comment-only, no functional effect).
+2. Orphan `closing-note` CSS class in `book.html` (flagged 2026-09-09, reconfirmed today).
+3. `book.html` has no semantic heading elements (flagged 2026-09-09/2026-09-15) — structural/accessibility item, bigger than a mechanical fix.
+4. No favicon anywhere on the site (flagged 2026-09-15, reconfirmed today) — needs a new binary asset.
+5. Poem 108's possible leaked Instagram caption line ("Full poem: today's generation") inside the verse itself (flagged 2026-09-20) — creative-content question for Saumitra, not touched.
+6. The 4 Instagram "Source archive" links in `book.html` poems 105–108 remain unverifiable by automated fetch (flagged 2026-09-24, not re-checked this pass since today's focus was (e) not (a)).
+7. `book.html` is missing `og:image` (unlike `index.html` and all story pages) — flagged 2026-09-25, reconfirmed today, cosmetic, one-line fix left for Saumitra.
+8. `README.md`'s author bio ("physicist, writer, Mumbaikar") is terser than `curious96.com`'s current bio — flagged 2026-09-26 as a soft suggestion only, not a factual error.
+9. `stories/index.html` is the only page with no JSON-LD structured-data block — flagged 2026-09-28, a schema/content choice for Saumitra rather than a mechanical fix, reconfirmed today.
+
+`git status` was clean of any Saumitra-authored content changes at both the start and end of this pass (the only diff introduced today is this pass's own one-line comment cleanup plus this log entry), so nothing was skipped for being mid-edit.
+
+**Next pass should pick:** (d) stale content — least-recently checked now (last done 2026-09-26), ahead of (b) typos (2026-09-27), (c) formatting (2026-09-28), and (a) links (2026-09-29).
+
+## 2026-12-06 — (d) Stale content
+
+Rotation pick per prior pass's note (least-recently checked; last done 2026-09-26). No daily run happened between 2026-10-26 and today — roughly a six-week gap, the second such gap in a row. `GIT_OPTIONAL_LOCKS=0 git status` at the start showed only `book.html` (1-line comment deletion) and `docs/audit-log.md` as modified — confirmed via `git diff` these are exactly this task's own uncommitted edits from the 2026-10-26 pass (never committed, since this task never commits/pushes), not a concurrent edit from Saumitra. No other files were modified, so nothing was skipped for being mid-edit. `.git/index.lock` does not exist — no stale-lock issue.
+
+**Catch-up check first:** `GIT_OPTIONAL_LOCKS=0 git log --since=2026-10-26` returned nothing — no commits at all from Saumitra since the last pass (last real commit is still `bec75e2`, 2026-10-03). So the working tree's only changes are this task's own residue, same two files, same content as left on 2026-10-26.
+
+Checked (stale content, from scratch):
+- **Dates:** `book.html`'s cover year (`2023`) and the four Naye Panne subtitle dates — same as every prior pass, creative/bibliographic content, not maintenance metadata, left untouched.
+- **Poem/theme/aphorism counts for drift:** cross-checked "108 poems" / 7 themes across `README.md`, `PROJECT_CONTEXT.md`, `CLAUDE.md`, `llms.txt`, `llms-full.txt`, `index.html` (meta/OG/JSON-LD + visible `<strong>108</strong> poems`), `book.html`, and `stories/*.html` — all still say "108," and this is internally consistent (the archive's nominal/numbering total is still 108, poem IDs run 1–108 with only 61 missing) and matches `curious96.com`'s bio, re-fetched today, which also still says "108 original poems." So the "108" branding figure is not stale relative to itself or the sister site — not flagging this as a fix.
+- **`curious96.com` bio cross-check (informational, different repo):** re-fetched today. Still "AMO Physicist, Builder, Writer," recently-completed Purdue Ph.D. in Jonathan Hood's lab, no current job title given, mentions Mumbai only via a 2023 Univ. of Mumbai guest-lecture credit, no "Mumbaikar." Same soft gap as flagged 2026-09-26 (Siyahi's `README.md` bio is terser: "physicist, writer, Mumbaikar") — not re-flagging as new, still just a voice/style choice, not a factual error.
+- **Image/asset references:** `index.html`'s cover image and all 7 PDFs (`assets/siyahi-collected-poems.pdf` + 6 under `stories/pdfs/`) still present, non-empty, correctly linked.
+- **`sitemap.xml` / `robots.txt`:** all 6 story pages present in the sitemap, no orphaned or missing entries; `robots.txt` unchanged, still points to the right sitemap URL.
+- **Google Search Console verification file** — present, static, nothing to go stale.
+
+**New findings this pass (not fixed — flagging for Saumitra):**
+
+1. **The downloadable "collected poems" PDF (`assets/siyahi-collected-poems.pdf`) is now stale relative to `book.html`.** Its file mtime (Jul 3) predates Saumitra's 2026-10-03 removal of Poem 61 ("Sangeet"). Extracted its text with `pdftotext` (read-only check) and confirmed "Sangeet" is still present in the PDF — i.e. it's still the old 108-poem version. Both `index.html` ("All 108 poems, **exactly as they appear in the book edition**, in one PDF") and `book.html` ("Download PDF") link to it and claim it matches the book edition, which is no longer true. This PDF isn't generated by anything in this repo (no script produces it), so it's outside what this task can regenerate or fix — flagging for Saumitra to re-export/re-upload whenever convenient.
+2. **`scripts/build_content.py`'s poem-count assertion is stale and currently breaks the content pipeline.** It still hard-fails unless it parses exactly 108 poems (`if len(poems) != 108: raise RuntimeError(...)`), but `book.html` has had 107 actual poem blocks since the 2026-10-03 removal of Poem 61 (numbering intentionally skips 61: 1–60, 62–108). Confirmed by actually running `python3 scripts/build_content.py`: it hard-fails with `RuntimeError: Expected 108 poems, found 107`. This means **the regeneration script is currently broken** — if Saumitra (or a future pass) edits any poem and tries to regenerate `js/poems-data.js` the normal way, it will fail until this assertion is updated to `107`. Note: `js/poems-data.js` itself is *not* currently out of sync — I verified read-only (parsed `book.html` and `js/poems-data.js` independently and diffed the poem-number lists: both are the identical 107-entry set, 1–108 minus 61) — so the live site is fine today; only the regeneration tooling is broken. **I attempted the one-line fix (`108` → `107` on lines 105–106) and it was blocked by this session's auto-mode safety classifier** ("Destructive or Unwanted Actions" / "Undermining Oversight" on a code-file edit in an unattended run), so no code change was made — the file is untouched (confirmed via `git diff`, empty). This is a 2-line, mechanical, obviously-correct fix (matching a hardcoded constant to the content Saumitra already intentionally changed), but needs to be applied by Saumitra directly or by Claude in an attended/interactive session rather than this unattended maintenance task.
+
+**Still outstanding from prior passes (different rotation categories, untouched today):**
+1. Mislabeled `ambients` inline-script comments in `book.html` (flagged 2026-09-09, code-comment-only, no functional effect).
+2. Orphan `closing-note` CSS class in `book.html` (flagged 2026-09-09, reconfirmed 2026-10-26).
+3. `book.html` has no semantic heading elements (flagged 2026-09-09/2026-09-15) — structural/accessibility item, bigger than a mechanical fix.
+4. No favicon anywhere on the site (flagged 2026-09-15, reconfirmed 2026-10-26) — needs a new binary asset.
+5. Poem 108's possible leaked Instagram caption line ("Full poem: today's generation") inside the verse itself (flagged 2026-09-20) — creative-content question for Saumitra, not touched.
+6. The 4 Instagram "Source archive" links in `book.html` poems 105–108 remain unverifiable by automated fetch (flagged 2026-09-24, Instagram robots-blocks scrapers).
+7. `book.html` is missing `og:image` (unlike `index.html` and all story pages) — flagged 2026-09-25, reconfirmed 2026-10-26, cosmetic, one-line fix left for Saumitra.
+8. `README.md`'s author bio ("physicist, writer, Mumbaikar") is terser than `curious96.com`'s current bio — soft suggestion only, reconfirmed today, not a factual error.
+9. `stories/index.html` is the only page with no JSON-LD structured-data block — flagged 2026-09-28, a schema/content choice for Saumitra rather than a mechanical fix.
+10. **New today:** the collected-poems PDF is stale (item 1 above) and the `build_content.py` poem-count assertion is stale/broken (item 2 above) — both need Saumitra's (or an attended session's) direct action; this unattended pass could flag but not fix either.
+
+`git status` was unchanged by this pass except for this log entry — no content files were edited (the attempted `build_content.py` fix did not go through), so nothing was skipped for being mid-edit, and nothing needs to be reverted.
+
+**Next pass should pick:** (b) typos & spelling — least-recently checked now (last done 2026-09-27), ahead of (c) formatting (2026-09-28) and (a) links (2026-09-29).
