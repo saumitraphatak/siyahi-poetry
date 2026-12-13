@@ -6,32 +6,55 @@
   const SPEEDS = [0.85, 1, 1.15, 1.3];
   const PAUSE_BETWEEN_MS = 1500;
 
-  // Build ordered playlist directly from book.html DOM order (Parts I–VII).
+  // Build ordered playlist directly from book.html DOM order:
+  // Opening Note -> Parts I–VII (107 poems) -> Sukhanvad -> Closing Note.
   const tracks = [];
   let currentPart = "Siyahi";
 
-  document.querySelectorAll(".chapter-header, .poem-block[id]").forEach((el) => {
-    if (el.classList.contains("chapter-header")) {
-      const part = el.querySelector(".ch-part")?.textContent.trim() || "";
-      const title = el.querySelector(".ch-title-en")?.textContent.trim() || "";
-      currentPart = [part, title].filter(Boolean).join(" · ") || currentPart;
-      return;
-    }
-    const id = el.id;
-    if (!id || !id.startsWith("poem-")) return;
-    const title = el.querySelector(".poem-title")?.textContent.trim() || id;
-    const num = el.querySelector(".poem-num")?.textContent.trim() || "";
-    tracks.push({
-      id,
-      title,
-      num,
-      part: currentPart,
-      el,
-      src: `assets/audio/poems/${id}.mp3`,
-      duration: 0,
-      voice: "",
+  const BOOKEND_META = {
+    "book-note": { title: "A Note", part: "Opening · Author's Note" },
+    "book-sukhanvad": { title: "Words That Stayed", part: "Closing · Sukhanvad" },
+    "book-closing": { title: "The Ink Remains", part: "Closing · Final Note" },
+  };
+
+  document
+    .querySelectorAll(".chapter-header, .poem-block[id], #book-note, #book-sukhanvad, #book-closing")
+    .forEach((el) => {
+      if (el.classList.contains("chapter-header")) {
+        const part = el.querySelector(".ch-part")?.textContent.trim() || "";
+        const title = el.querySelector(".ch-title-en")?.textContent.trim() || "";
+        currentPart = [part, title].filter(Boolean).join(" · ") || currentPart;
+        return;
+      }
+      const id = el.id;
+      if (!id) return;
+      if (BOOKEND_META[id]) {
+        tracks.push({
+          id,
+          title: BOOKEND_META[id].title,
+          num: "",
+          part: BOOKEND_META[id].part,
+          el,
+          src: `assets/audio/poems/${id}.mp3`,
+          duration: 0,
+          voice: "",
+        });
+        return;
+      }
+      if (!id.startsWith("poem-")) return;
+      const title = el.querySelector(".poem-title")?.textContent.trim() || id;
+      const num = el.querySelector(".poem-num")?.textContent.trim() || "";
+      tracks.push({
+        id,
+        title,
+        num,
+        part: currentPart,
+        el,
+        src: `assets/audio/poems/${id}.mp3`,
+        duration: 0,
+        voice: "",
+      });
     });
-  });
 
   if (!tracks.length) return;
 

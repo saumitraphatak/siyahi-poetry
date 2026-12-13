@@ -634,6 +634,304 @@ body { transition: background-color 1.4s ease; }
   }
   .poem-block { opacity: 1; transform: none; }
 }
+
+/* ═══ AUDIOBOOK PLAYER ═══ */
+.book-listen-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid rgba(242, 212, 154, 0.55);
+  border-radius: 999px;
+  background: rgba(154, 56, 51, 0.9);
+  color: #fffdf8;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.book-listen-trigger:hover,
+.book-listen-trigger:focus-visible {
+  background: #b8423b;
+  border-color: #f2d49a;
+  outline: none;
+}
+.poem-actions .poem-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(139, 69, 19, 0.08);
+  color: var(--accent);
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.poem-actions .poem-listen-btn:hover,
+.poem-actions .poem-listen-btn:focus-visible,
+.poem-actions .poem-listen-btn.is-playing {
+  background: var(--accent);
+  color: var(--paper);
+  outline: none;
+}
+.poem-block.is-listening,
+.page-half.is-listening {
+  box-shadow: -4px 0 0 var(--accent);
+  padding-left: 18px;
+  border-radius: 2px;
+  transition: box-shadow 0.25s ease;
+}
+body.audiobook-open {
+  padding-bottom: 92px;
+}
+body.audiobook-open .reader-tools {
+  bottom: 96px;
+}
+.book-audio-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 600;
+  background: rgba(253, 248, 239, 0.96);
+  border-top: 2px solid var(--divider);
+  box-shadow: 0 -10px 34px rgba(44, 26, 14, 0.22);
+  backdrop-filter: blur(12px);
+  padding: 10px clamp(14px, 3vw, 32px);
+}
+.book-audio-bar[hidden] {
+  display: none;
+}
+.bab-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bab-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.bab-play {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.bab-play:hover,
+.bab-play:focus-visible {
+  background: #6b2e0a;
+  transform: scale(1.04);
+  outline: none;
+}
+.bab-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(139, 69, 19, 0.24);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+.bab-icon:hover:not(:disabled),
+.bab-icon:focus-visible:not(:disabled) {
+  background: rgba(139, 69, 19, 0.1);
+  outline: none;
+}
+.bab-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bab-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.bab-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.bab-title-btn {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+.bab-title-btn:hover .bab-title {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.bab-part {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+.bab-title {
+  font-family: 'Playfair Display', 'Noto Serif Devanagari', serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bab-counter {
+  color: var(--accent-light);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bab-scrub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bab-time {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+}
+.bab-dur {
+  text-align: right;
+}
+.bab-range {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--bab-pct, 0%), var(--divider) var(--bab-pct, 0%));
+  cursor: pointer;
+}
+.bab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.bab-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.bab-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.bab-pill {
+  padding: 4px 9px;
+  border: 1px solid rgba(139, 69, 19, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bab-pill.is-on,
+.bab-pill:hover,
+.bab-pill:focus-visible {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+  outline: none;
+}
+.bab-close {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bab-close:hover {
+  background: rgba(139, 69, 19, 0.1);
+  color: var(--ink);
+}
+@media (max-width: 680px) {
+  .bab-inner {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .bab-part {
+    display: none;
+  }
+  .bab-main {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .bab-right {
+    margin-left: auto;
+  }
+  body.audiobook-open {
+    padding-bottom: 124px;
+  }
+  body.audiobook-open .reader-tools {
+    bottom: 118px;
+  }
+}
+@media print {
+  .book-audio-bar,
+  .book-listen-trigger,
+  .poem-listen-btn {
+    display: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -646,6 +944,7 @@ body { transition: background-color 1.4s ease; }
     </span>
   </a>
   <div class="book-header-actions">
+    <button class="book-listen-trigger" type="button" data-audiobook-trigger>🎧 Listen</button>
     <a class="book-archive-link" href="assets/siyahi-collected-poems.pdf" download>Download PDF</a>
     <a class="book-archive-link" href="stories/index.html">Stories</a>
     <a class="book-archive-link" href="index.html">Poetry archive &rarr;</a>
@@ -687,6 +986,7 @@ body { transition: background-color 1.4s ease; }
 
 <div class="reader-tools" aria-label="Reader tools">
   <a href="#index">Index</a>
+  <button type="button" data-audiobook-trigger>🎧 Audiobook</button>
   <button id="meaningToggle" type="button" aria-pressed="false">Poetry mode</button>
   <a href="#top">Top</a>
 </div>
@@ -710,7 +1010,7 @@ body { transition: background-color 1.4s ease; }
   <div><strong>+notes</strong><span>meanings</span></div>
 </div>
 <!-- ===== AUTHOR'S NOTE ===== -->
-<div class="page-half">
+<div class="page-half" id="book-note">
   <div class="note-title">A Note</div>
   <div class="note-text">
     <p>Mujhe to kitaab likhni h... Bs pehle kahani to jee lu... Phir uthaunga kalam...</p>
@@ -3828,7 +4128,7 @@ body { transition: background-color 1.4s ease; }
   <div class="ch-rule"></div>
   <div class="ch-desc">Some thoughts do not need a full poem. They arrive as sparks, one-liners, and small truths that keep asking to be remembered.</div>
 </div>
-<div class="page-half">
+<div class="page-half" id="book-sukhanvad">
   <div class="aph-title">Words That Stayed</div>
   <div class="aph-item">my words will be printed on hearts not stones...</div>
   <div class="aph-item">Key to a long conversation is the right person.</div>
@@ -3870,7 +4170,7 @@ body { transition: background-color 1.4s ease; }
 </div>
 
 <!-- ===== CLOSING NOTE ===== -->
-<div class="page-half closing-note">
+<div class="page-half closing-note" id="book-closing">
   <div class="note-title">The Ink Remains</div>
   <div class="note-text">
     <p>A book does not end because the feeling ends. It ends because one page has finally learned how to breathe.</p>
@@ -4011,5 +4311,6 @@ Object.keys(ambients).forEach(id => {
   if (el) ambientObs.observe(el);
 });
 </script>
+<script src="js/book-audio.js" defer></script>
 </body>
 </html>

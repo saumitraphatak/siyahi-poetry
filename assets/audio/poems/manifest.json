@@ -640,5 +640,23 @@
     "duration": 79.3,
     "lang": "mr",
     "voice": "Ranvijay · Marathi Poetry"
+  },
+  "book-note": {
+    "src": "assets/audio/poems/book-note.mp3",
+    "duration": 20.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "book-sukhanvad": {
+    "src": "assets/audio/poems/book-sukhanvad.mp3",
+    "duration": 173.7,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "book-closing": {
+    "src": "assets/audio/poems/book-closing.mp3",
+    "duration": 31.9,
+    "lang": "en",
+    "voice": "George · English Poetry"
   }
 }
