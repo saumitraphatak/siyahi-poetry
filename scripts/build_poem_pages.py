@@ -8,6 +8,14 @@ ROOT = os.getcwd()
 BASE = "https://saumitraphatak.github.io/siyahi-poetry"
 CW   = "https://saumitraphatak.github.io/curious-writings/"
 TODAY = datetime.date.today().isoformat()
+GA = """  <!-- Google tag (gtag.js) — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WF3JRW8YEQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WF3JRW8YEQ');
+  </script>"""
 LANG = {"marathi": "mr", "hindi": "hi", "english": "en"}
 SAMEAS = [
     "https://www.curious96.com",
@@ -64,6 +72,7 @@ def page(poem, prev, nxt):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{GA}
   <title>{e(title)} — Siyahi | Poems by Saumitra S. Phatak</title>
   <meta name="description" content="{e(desc)}">
   <meta name="author" content="Saumitra S. Phatak">
