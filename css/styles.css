@@ -1931,3 +1931,9 @@ h1 {
 .pp-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: .88rem; }
 .pp-nav a { color: var(--blue); text-decoration: none; max-width: 48%; }
 .pp-nav a:hover { color: var(--red); }
+
+/* ── Homepage audiobook call-to-action ── */
+.audiobook-strip { max-width: 54rem; margin: 2.5rem auto 0; padding: 1.4rem 1.75rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(154,56,51,0.10), rgba(154,56,51,0.03)); border: 1px solid var(--line); border-radius: 16px; }
+.audiobook-strip p { margin: 0; font-family: var(--sans); color: var(--ink); line-height: 1.55; max-width: 34rem; }
+.audiobook-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--red); color: #fff; font-family: var(--sans); font-weight: 600; font-size: .95rem; padding: .72rem 1.35rem; border-radius: 999px; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(154,56,51,0.25); transition: filter .18s, transform .18s; }
+.audiobook-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }

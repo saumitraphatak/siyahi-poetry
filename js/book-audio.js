@@ -431,6 +431,9 @@
     btn.addEventListener("click", startOrToggleAudiobook);
   });
 
+  // Auto-open the audiobook when arrived via the homepage CTA (book.html#listen)
+  if (location.hash === "#listen") startOrToggleAudiobook();
+
   // Load manifest for exact durations & narrator names
   fetch(MANIFEST_URL)
     .then((r) => (r.ok ? r.json() : null))
