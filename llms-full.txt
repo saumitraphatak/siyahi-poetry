@@ -1,6 +1,6 @@
 # Siyahi — Full Site Context
 
-Siyahi is the personal poetry archive of Saumitra S. Phatak. It contains 108 original poems in Hindi, Marathi, and English, plus 33 short aphorisms. The title means “ink” in Hindi and Urdu.
+Siyahi is the personal poetry archive of Saumitra S. Phatak. It contains 107 original poems in Hindi, Marathi, and English, plus 33 short aphorisms. The title means “ink” in Hindi and Urdu.
 
 ## Reading model
 
