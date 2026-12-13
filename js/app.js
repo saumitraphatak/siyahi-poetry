@@ -5,6 +5,14 @@
   if (!data || !Array.isArray(data.poems)) return;
 
   const COMMENTS_REPO = "saumitraphatak/siyahi-poetry";
+  const AUDIO_MANIFEST_URL = "assets/audio/poems/manifest.json";
+  const AUDIO_SPEEDS = [0.85, 1, 1.15, 1.3];
+
+  let audioManifest = null;
+  let audioSpeedIndex = 1;
+  let activeAudioPoemId = null;
+  const poemAudio = new Audio();
+  poemAudio.preload = "metadata";
 
   const languageNames = {
     hindi: "Hindi",
@@ -314,6 +322,141 @@
     host.append(script);
   }
 
+  function formatAudioTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+    const total = Math.floor(seconds);
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function stopPoemAudio() {
+    poemAudio.pause();
+    if (Number.isFinite(poemAudio.currentTime)) poemAudio.currentTime = 0;
+    activeAudioPoemId = null;
+    const box = elements.reader.querySelector(".poem-audio");
+    if (box) {
+      box.classList.remove("is-playing");
+      const playBtn = box.querySelector(".pa-play");
+      if (playBtn) {
+        playBtn.textContent = "▶";
+        playBtn.setAttribute("aria-label", "Listen to poem");
+      }
+    }
+  }
+
+  function getAudioEntry(poem) {
+    const fromManifest = audioManifest && audioManifest[poem.id];
+    if (fromManifest) return fromManifest;
+    return {
+      src: `assets/audio/poems/${poem.id}.mp3`,
+      duration: 0,
+      voice: "Listen to recitation",
+    };
+  }
+
+  function loadAudioManifest() {
+    fetch(AUDIO_MANIFEST_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((manifest) => {
+        if (!manifest) return;
+        audioManifest = manifest;
+        if (!state.selectedId) return;
+        const entry = audioManifest[state.selectedId];
+        const box = elements.reader.querySelector(".poem-audio");
+        if (!box) return;
+        if (!entry) {
+          box.hidden = true;
+          return;
+        }
+        const label = box.querySelector(".pa-label");
+        const durEl = box.querySelector(".pa-dur");
+        if (label && entry.voice) label.textContent = `Listen · ${entry.voice}`;
+        if (durEl && entry.duration && (!Number.isFinite(poemAudio.duration) || poemAudio.duration === 0)) {
+          durEl.textContent = formatAudioTime(entry.duration);
+        }
+      })
+      .catch(() => {});
+  }
+
+  function wirePoemAudio(poem) {
+    const box = elements.reader.querySelector(".poem-audio");
+    if (!box) return;
+
+    const entry = getAudioEntry(poem);
+    const playBtn = box.querySelector(".pa-play");
+    const speedBtn = box.querySelector(".pa-speed");
+    const curEl = box.querySelector(".pa-cur");
+    const durEl = box.querySelector(".pa-dur");
+    const range = box.querySelector(".pa-range");
+
+    const samePoem = activeAudioPoemId === poem.id;
+    if (!samePoem) {
+      poemAudio.pause();
+      activeAudioPoemId = poem.id;
+      poemAudio.src = entry.src;
+      poemAudio.playbackRate = AUDIO_SPEEDS[audioSpeedIndex];
+    }
+
+    function getDuration() {
+      if (Number.isFinite(poemAudio.duration) && poemAudio.duration > 0) return poemAudio.duration;
+      return entry.duration || 0;
+    }
+
+    function syncUI() {
+      const dur = getDuration();
+      const cur = Number.isFinite(poemAudio.currentTime) ? poemAudio.currentTime : 0;
+      const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+      const playing = !poemAudio.paused && !poemAudio.ended;
+      box.classList.toggle("is-playing", playing);
+      playBtn.textContent = playing ? "⏸" : "▶";
+      playBtn.setAttribute("aria-label", playing ? "Pause recitation" : "Listen to poem");
+      curEl.textContent = formatAudioTime(cur);
+      durEl.textContent = formatAudioTime(dur);
+      range.value = String(pct);
+      range.style.setProperty("--pa-pct", `${pct}%`);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (poemAudio.paused || poemAudio.ended) {
+        poemAudio.playbackRate = AUDIO_SPEEDS[audioSpeedIndex];
+        poemAudio.play().catch(() => {});
+      } else {
+        poemAudio.pause();
+      }
+    });
+
+    speedBtn.addEventListener("click", () => {
+      audioSpeedIndex = (audioSpeedIndex + 1) % AUDIO_SPEEDS.length;
+      const speed = AUDIO_SPEEDS[audioSpeedIndex];
+      poemAudio.playbackRate = speed;
+      speedBtn.textContent = `${speed}×`;
+    });
+
+    range.addEventListener("input", () => {
+      const dur = getDuration();
+      if (dur > 0) {
+        const target = (Number(range.value) / 100) * dur;
+        poemAudio.currentTime = target;
+        syncUI();
+      }
+    });
+
+    poemAudio.onplay = syncUI;
+    poemAudio.onpause = syncUI;
+    poemAudio.ontimeupdate = syncUI;
+    poemAudio.onloadedmetadata = syncUI;
+    poemAudio.onended = () => {
+      poemAudio.currentTime = 0;
+      syncUI();
+    };
+    poemAudio.onerror = () => {
+      box.hidden = true;
+    };
+
+    syncUI();
+  }
+
   function selectPoem(id, openOnMobile) {
     const poem = data.poems.find((item) => item.id === id);
     if (!poem) return;
@@ -330,6 +473,11 @@
           <div class="transliteration-content">${romanizedPoemHtml(poem.contentHtml)}</div>
         </section>`
       : "";
+    const audioEntry = getAudioEntry(poem);
+    const audioLabel = audioEntry.voice && audioEntry.voice !== "Listen to recitation"
+      ? `Listen · ${audioEntry.voice}`
+      : "Listen to recitation";
+    const audioSpeed = AUDIO_SPEEDS[audioSpeedIndex];
 
     elements.reader.innerHTML = `
       <button class="reader-close" id="readerClose" type="button" aria-label="Close poem">×</button>
@@ -340,6 +488,20 @@
         <div class="reader-meta" aria-label="Poem metadata">
           ${languageChips(poem)}
           <span>${escapeHtml(poem.theme.description)}</span>
+        </div>
+        <div class="poem-audio" aria-label="Audio recitation">
+          <button class="pa-play" type="button" aria-label="Listen to poem">▶</button>
+          <div class="pa-body">
+            <div class="pa-top">
+              <span class="pa-label">${escapeHtml(audioLabel)}</span>
+              <button class="pa-speed" type="button" aria-label="Playback speed">${audioSpeed}×</button>
+            </div>
+            <div class="pa-scrub">
+              <span class="pa-time pa-cur">0:00</span>
+              <input class="pa-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio">
+              <span class="pa-time pa-dur">${formatAudioTime(audioEntry.duration)}</span>
+            </div>
+          </div>
         </div>
         <div class="reader-rule" aria-hidden="true"></div>
         <div class="reader-content${state.meaningVisible ? "" : " hide-meaning"}">${poem.contentHtml}</div>
@@ -362,6 +524,7 @@
       </article>
     `;
 
+    wirePoemAudio(poem);
     elements.reader.querySelector("#readerClose").addEventListener("click", closeReader);
     elements.reader.querySelectorAll("[data-select]").forEach((button) => {
       button.addEventListener("click", () => selectPoem(button.dataset.select, false));
@@ -385,6 +548,7 @@
   }
 
   function closeReader() {
+    stopPoemAudio();
     elements.reader.classList.remove("is-open");
     document.body.classList.remove("reader-open");
   }
@@ -605,6 +769,7 @@
     if (id.startsWith("poem-")) openPoem(id, false);
   });
 
+  loadAudioManifest();
   updateCounts();
   populateThemes();
   setDailyLine();

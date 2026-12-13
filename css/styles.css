@@ -897,6 +897,138 @@ h1 {
   background: var(--gold);
 }
 
+.poem-audio {
+  max-width: 540px;
+  margin: 0 0 26px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  transition: border-color 0.15s ease;
+}
+
+.poem-audio.is-playing {
+  border-color: var(--red);
+  background: rgba(244, 241, 233, 0.92);
+}
+
+.pa-play {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fffdf8;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.pa-play:hover,
+.pa-play:focus-visible {
+  background: var(--ink);
+  transform: scale(1.04);
+  outline: 0;
+}
+
+.pa-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.pa-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pa-label {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pa-speed {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pa-speed:hover,
+.pa-speed:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+  outline: 0;
+}
+
+.pa-scrub {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pa-time {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+}
+
+.pa-dur {
+  text-align: right;
+}
+
+.pa-range {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--red) var(--pa-pct, 0%), var(--line) var(--pa-pct, 0%));
+  cursor: pointer;
+}
+
+.pa-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.pa-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
 .reader-content {
   max-width: 760px;
   color: #28343b;
@@ -1777,3 +1909,25 @@ h1 {
 .downloads-strip .download-link {
   flex-shrink: 0;
 }
+
+/* ── Individual poem pages (SEO landing pages) ── */
+.pp-main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.pp-eyebrow { font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1rem; }
+.pp-eyebrow a { color: var(--blue); text-decoration: none; }
+.pp-title { font-family: var(--serif); font-size: clamp(2rem,5vw,2.9rem); line-height: 1.12; color: var(--ink); margin: 0 0 .35rem; }
+.pp-subtitle { font-family: var(--serif); font-style: italic; color: var(--ink-soft); margin: 0 0 1rem; font-size: 1.05rem; }
+.pp-langs { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.pp-lang { font-family: var(--sans); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: .22rem .7rem; }
+.pp-poem .poem-body { font-family: var(--serif); font-size: 1.18rem; line-height: 1.95; color: var(--ink); }
+.pp-poem .poem-body.mr, .pp-poem .poem-body.hi { font-family: var(--devanagari); }
+.pp-poem .stanza { margin: 0 0 1.5rem; }
+.pp-poem .stanza:last-child { margin-bottom: 0; }
+.pp-meaning { margin: 2.75rem 0 0; padding: 1.3rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.pp-meaning h2 { font-family: var(--sans); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 .55rem; }
+.pp-meaning p { font-family: var(--serif); color: var(--ink-soft); line-height: 1.75; margin: 0; }
+.pp-cta { margin: 2rem 0 0; }
+.pp-cta a { color: var(--red); font-family: var(--sans); font-weight: 600; text-decoration: none; }
+.pp-cta a:hover { text-decoration: underline; }
+.pp-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: .88rem; }
+.pp-nav a { color: var(--blue); text-decoration: none; max-width: 48%; }
+.pp-nav a:hover { color: var(--red); }

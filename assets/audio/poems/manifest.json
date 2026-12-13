@@ -1,0 +1,644 @@
+{
+  "poem-53": {
+    "src": "assets/audio/poems/poem-53.mp3",
+    "duration": 65.5,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-54": {
+    "src": "assets/audio/poems/poem-54.mp3",
+    "duration": 62.7,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-55": {
+    "src": "assets/audio/poems/poem-55.mp3",
+    "duration": 22.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-45": {
+    "src": "assets/audio/poems/poem-45.mp3",
+    "duration": 57.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-46": {
+    "src": "assets/audio/poems/poem-46.mp3",
+    "duration": 64.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-47": {
+    "src": "assets/audio/poems/poem-47.mp3",
+    "duration": 18.9,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-48": {
+    "src": "assets/audio/poems/poem-48.mp3",
+    "duration": 16.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-49": {
+    "src": "assets/audio/poems/poem-49.mp3",
+    "duration": 35.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-50": {
+    "src": "assets/audio/poems/poem-50.mp3",
+    "duration": 60.7,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-51": {
+    "src": "assets/audio/poems/poem-51.mp3",
+    "duration": 22.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-52": {
+    "src": "assets/audio/poems/poem-52.mp3",
+    "duration": 18.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-56": {
+    "src": "assets/audio/poems/poem-56.mp3",
+    "duration": 9.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-57": {
+    "src": "assets/audio/poems/poem-57.mp3",
+    "duration": 44.2,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-58": {
+    "src": "assets/audio/poems/poem-58.mp3",
+    "duration": 20.8,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-59": {
+    "src": "assets/audio/poems/poem-59.mp3",
+    "duration": 29.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-60": {
+    "src": "assets/audio/poems/poem-60.mp3",
+    "duration": 44.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-62": {
+    "src": "assets/audio/poems/poem-62.mp3",
+    "duration": 28.5,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-63": {
+    "src": "assets/audio/poems/poem-63.mp3",
+    "duration": 17.2,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-64": {
+    "src": "assets/audio/poems/poem-64.mp3",
+    "duration": 15.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-65": {
+    "src": "assets/audio/poems/poem-65.mp3",
+    "duration": 12.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-66": {
+    "src": "assets/audio/poems/poem-66.mp3",
+    "duration": 11.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-67": {
+    "src": "assets/audio/poems/poem-67.mp3",
+    "duration": 10.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-68": {
+    "src": "assets/audio/poems/poem-68.mp3",
+    "duration": 28.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-69": {
+    "src": "assets/audio/poems/poem-69.mp3",
+    "duration": 24.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-70": {
+    "src": "assets/audio/poems/poem-70.mp3",
+    "duration": 30.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-71": {
+    "src": "assets/audio/poems/poem-71.mp3",
+    "duration": 21.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-72": {
+    "src": "assets/audio/poems/poem-72.mp3",
+    "duration": 24.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-73": {
+    "src": "assets/audio/poems/poem-73.mp3",
+    "duration": 10.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-74": {
+    "src": "assets/audio/poems/poem-74.mp3",
+    "duration": 72.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-75": {
+    "src": "assets/audio/poems/poem-75.mp3",
+    "duration": 13.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-76": {
+    "src": "assets/audio/poems/poem-76.mp3",
+    "duration": 20.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-77": {
+    "src": "assets/audio/poems/poem-77.mp3",
+    "duration": 24.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-78": {
+    "src": "assets/audio/poems/poem-78.mp3",
+    "duration": 39.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-79": {
+    "src": "assets/audio/poems/poem-79.mp3",
+    "duration": 13.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-80": {
+    "src": "assets/audio/poems/poem-80.mp3",
+    "duration": 18.2,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-81": {
+    "src": "assets/audio/poems/poem-81.mp3",
+    "duration": 40.2,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-82": {
+    "src": "assets/audio/poems/poem-82.mp3",
+    "duration": 25.8,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-83": {
+    "src": "assets/audio/poems/poem-83.mp3",
+    "duration": 18.2,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-84": {
+    "src": "assets/audio/poems/poem-84.mp3",
+    "duration": 15.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-85": {
+    "src": "assets/audio/poems/poem-85.mp3",
+    "duration": 23.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-86": {
+    "src": "assets/audio/poems/poem-86.mp3",
+    "duration": 15.5,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-87": {
+    "src": "assets/audio/poems/poem-87.mp3",
+    "duration": 31.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-88": {
+    "src": "assets/audio/poems/poem-88.mp3",
+    "duration": 22.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-89": {
+    "src": "assets/audio/poems/poem-89.mp3",
+    "duration": 25.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-90": {
+    "src": "assets/audio/poems/poem-90.mp3",
+    "duration": 20.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-91": {
+    "src": "assets/audio/poems/poem-91.mp3",
+    "duration": 20.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-92": {
+    "src": "assets/audio/poems/poem-92.mp3",
+    "duration": 40.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-93": {
+    "src": "assets/audio/poems/poem-93.mp3",
+    "duration": 32.5,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-94": {
+    "src": "assets/audio/poems/poem-94.mp3",
+    "duration": 67.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-95": {
+    "src": "assets/audio/poems/poem-95.mp3",
+    "duration": 40.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-96": {
+    "src": "assets/audio/poems/poem-96.mp3",
+    "duration": 25.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-97": {
+    "src": "assets/audio/poems/poem-97.mp3",
+    "duration": 17.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-98": {
+    "src": "assets/audio/poems/poem-98.mp3",
+    "duration": 7.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-99": {
+    "src": "assets/audio/poems/poem-99.mp3",
+    "duration": 12.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-100": {
+    "src": "assets/audio/poems/poem-100.mp3",
+    "duration": 29.8,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-101": {
+    "src": "assets/audio/poems/poem-101.mp3",
+    "duration": 32.0,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-102": {
+    "src": "assets/audio/poems/poem-102.mp3",
+    "duration": 38.7,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-103": {
+    "src": "assets/audio/poems/poem-103.mp3",
+    "duration": 18.6,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-104": {
+    "src": "assets/audio/poems/poem-104.mp3",
+    "duration": 26.0,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-1": {
+    "src": "assets/audio/poems/poem-1.mp3",
+    "duration": 54.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-2": {
+    "src": "assets/audio/poems/poem-2.mp3",
+    "duration": 38.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-3": {
+    "src": "assets/audio/poems/poem-3.mp3",
+    "duration": 22.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-4": {
+    "src": "assets/audio/poems/poem-4.mp3",
+    "duration": 85.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-5": {
+    "src": "assets/audio/poems/poem-5.mp3",
+    "duration": 13.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-6": {
+    "src": "assets/audio/poems/poem-6.mp3",
+    "duration": 18.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-7": {
+    "src": "assets/audio/poems/poem-7.mp3",
+    "duration": 32.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-8": {
+    "src": "assets/audio/poems/poem-8.mp3",
+    "duration": 16.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-9": {
+    "src": "assets/audio/poems/poem-9.mp3",
+    "duration": 17.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-10": {
+    "src": "assets/audio/poems/poem-10.mp3",
+    "duration": 16.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-11": {
+    "src": "assets/audio/poems/poem-11.mp3",
+    "duration": 18.1,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-12": {
+    "src": "assets/audio/poems/poem-12.mp3",
+    "duration": 10.2,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-13": {
+    "src": "assets/audio/poems/poem-13.mp3",
+    "duration": 16.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-14": {
+    "src": "assets/audio/poems/poem-14.mp3",
+    "duration": 18.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-15": {
+    "src": "assets/audio/poems/poem-15.mp3",
+    "duration": 23.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-16": {
+    "src": "assets/audio/poems/poem-16.mp3",
+    "duration": 13.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-17": {
+    "src": "assets/audio/poems/poem-17.mp3",
+    "duration": 11.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-18": {
+    "src": "assets/audio/poems/poem-18.mp3",
+    "duration": 29.8,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-19": {
+    "src": "assets/audio/poems/poem-19.mp3",
+    "duration": 9.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-20": {
+    "src": "assets/audio/poems/poem-20.mp3",
+    "duration": 20.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-21": {
+    "src": "assets/audio/poems/poem-21.mp3",
+    "duration": 22.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-22": {
+    "src": "assets/audio/poems/poem-22.mp3",
+    "duration": 10.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-23": {
+    "src": "assets/audio/poems/poem-23.mp3",
+    "duration": 23.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-24": {
+    "src": "assets/audio/poems/poem-24.mp3",
+    "duration": 24.7,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-25": {
+    "src": "assets/audio/poems/poem-25.mp3",
+    "duration": 33.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-26": {
+    "src": "assets/audio/poems/poem-26.mp3",
+    "duration": 66.3,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-27": {
+    "src": "assets/audio/poems/poem-27.mp3",
+    "duration": 43.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-28": {
+    "src": "assets/audio/poems/poem-28.mp3",
+    "duration": 89.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-29": {
+    "src": "assets/audio/poems/poem-29.mp3",
+    "duration": 60.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-30": {
+    "src": "assets/audio/poems/poem-30.mp3",
+    "duration": 61.8,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-31": {
+    "src": "assets/audio/poems/poem-31.mp3",
+    "duration": 14.2,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-32": {
+    "src": "assets/audio/poems/poem-32.mp3",
+    "duration": 11.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-33": {
+    "src": "assets/audio/poems/poem-33.mp3",
+    "duration": 29.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-34": {
+    "src": "assets/audio/poems/poem-34.mp3",
+    "duration": 10.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-35": {
+    "src": "assets/audio/poems/poem-35.mp3",
+    "duration": 67.7,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-36": {
+    "src": "assets/audio/poems/poem-36.mp3",
+    "duration": 23.4,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-37": {
+    "src": "assets/audio/poems/poem-37.mp3",
+    "duration": 23.1,
+    "lang": "en",
+    "voice": "George · English Poetry"
+  },
+  "poem-38": {
+    "src": "assets/audio/poems/poem-38.mp3",
+    "duration": 31.4,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-39": {
+    "src": "assets/audio/poems/poem-39.mp3",
+    "duration": 20.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-40": {
+    "src": "assets/audio/poems/poem-40.mp3",
+    "duration": 15.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-41": {
+    "src": "assets/audio/poems/poem-41.mp3",
+    "duration": 20.5,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-42": {
+    "src": "assets/audio/poems/poem-42.mp3",
+    "duration": 10.2,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-43": {
+    "src": "assets/audio/poems/poem-43.mp3",
+    "duration": 13.0,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-44": {
+    "src": "assets/audio/poems/poem-44.mp3",
+    "duration": 10.6,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-105": {
+    "src": "assets/audio/poems/poem-105.mp3",
+    "duration": 43.9,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-106": {
+    "src": "assets/audio/poems/poem-106.mp3",
+    "duration": 91.4,
+    "lang": "hi",
+    "voice": "Krish · Hindi Poetry"
+  },
+  "poem-107": {
+    "src": "assets/audio/poems/poem-107.mp3",
+    "duration": 78.9,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  },
+  "poem-108": {
+    "src": "assets/audio/poems/poem-108.mp3",
+    "duration": 79.3,
+    "lang": "mr",
+    "voice": "Ranvijay · Marathi Poetry"
+  }
+}
