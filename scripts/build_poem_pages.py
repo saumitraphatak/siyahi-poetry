@@ -29,6 +29,14 @@ def load_poems():
     m = re.search(r'window\.SIYAHI_DATA\s*=\s*(\{.*\});?\s*$', t, re.S)
     return json.loads(m.group(1))["poems"]
 
+def load_audio():
+    try:
+        return json.load(open("assets/audio/poems/manifest.json", encoding="utf-8"))
+    except Exception:
+        return {}
+
+AUDIO = None
+
 def desc_from(meaning, title, subtitle):
     base = (meaning or "").strip() or f"{title} — a poem from Siyahi by Saumitra S. Phatak."
     base = re.sub(r"\s+", " ", base)
@@ -48,6 +56,9 @@ def page(poem, prev, nxt):
     langattr = LANG.get(langs[0], "en") if len(langs) == 1 else "en"
     desc = desc_from(meaning, title, subtitle)
     e = html.escape
+    _a = (AUDIO or {}).get(pid, {})
+    _voice = _a.get("voice", "")
+    voice_bit = f' <span class="pp-audio-voice">· Read by {e(_voice)}</span>' if _voice else ""
     lang_tags = " ".join(f'<span class="pp-lang">{e(l.title())}</span>' for l in langs)
     jsonld = json.dumps({
         "@context": "https://schema.org",
@@ -107,7 +118,7 @@ def page(poem, prev, nxt):
       <div class="pp-langs">{lang_tags}</div>
       {content}
       <div class="pp-audio">
-        <span class="pp-audio-label">🎧 Listen to this poem</span>
+        <span class="pp-audio-label">🎧 Listen to this poem{voice_bit}</span>
         <audio controls preload="none" src="../assets/audio/poems/poem-{num}.mp3"></audio>
         <a class="pp-audio-all" href="../book.html#listen">▶ Or play the whole collection as one audiobook</a>
       </div>
@@ -125,6 +136,8 @@ def page(poem, prev, nxt):
 '''
 
 def main():
+    global AUDIO
+    AUDIO = load_audio()
     poems = sorted(load_poems(), key=lambda p: p["number"])
     os.makedirs("poems", exist_ok=True)
     for i, p in enumerate(poems):
