@@ -106,6 +106,11 @@ def page(poem, prev, nxt):
       {f'<p class="pp-subtitle">{e(subtitle)}</p>' if subtitle else ''}
       <div class="pp-langs">{lang_tags}</div>
       {content}
+      <div class="pp-audio">
+        <span class="pp-audio-label">🎧 Listen to this poem</span>
+        <audio controls preload="none" src="../assets/audio/poems/poem-{num}.mp3"></audio>
+        <a class="pp-audio-all" href="../book.html#listen">▶ Or play the whole collection as one audiobook</a>
+      </div>
       {meaning_block}
       <p class="pp-cta"><a href="../index.html#{pid}">Read in the full collection →</a></p>
       <nav class="pp-nav">{prev_html}{next_html}</nav>
