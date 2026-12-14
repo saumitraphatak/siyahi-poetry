@@ -4,7 +4,7 @@
   const MANIFEST_URL = "assets/audio/poems/manifest.json";
   const STORAGE_KEY = "siyahi_book_audio_v1";
   const SPEEDS = [0.85, 1, 1.15, 1.3];
-  const PAUSE_BETWEEN_MS = 1500;
+  const PAUSE_BETWEEN_MS = 2000;
 
   // Build ordered playlist directly from book.html DOM order:
   // Opening Note -> Parts I–VII (107 poems) -> Sukhanvad -> Closing Note.
