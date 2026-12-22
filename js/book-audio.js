@@ -7,7 +7,7 @@
   const PAUSE_BETWEEN_MS = 1500;
 
   // Build ordered playlist directly from book.html DOM order:
-  // Opening Note -> Parts I–VII (107 poems) -> Sukhanvad -> Closing Note.
+  // Opening Note -> Parts I–VII (the 107 recorded poems; blocks marked data-no-audio are skipped) -> Sukhanvad -> Closing Note.
   const tracks = [];
   let currentPart = "Siyahi";
 
@@ -18,7 +18,7 @@
   };
 
   document
-    .querySelectorAll(".chapter-header, .poem-block[id], #book-note, #book-sukhanvad, #book-closing")
+    .querySelectorAll(".chapter-header, .poem-block[id]:not([data-no-audio]), #book-note, #book-sukhanvad, #book-closing")
     .forEach((el) => {
       if (el.classList.contains("chapter-header")) {
         const part = el.querySelector(".ch-part")?.textContent.trim() || "";

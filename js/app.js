@@ -489,7 +489,7 @@
           ${languageChips(poem)}
           <span>${escapeHtml(poem.theme.description)}</span>
         </div>
-        <div class="poem-audio" aria-label="Audio recitation">
+        <div class="poem-audio" aria-label="Audio recitation"${audioManifest && !audioManifest[poem.id] ? " hidden" : ""}>
           <button class="pa-play" type="button" aria-label="Listen to poem">▶</button>
           <div class="pa-body">
             <div class="pa-top">

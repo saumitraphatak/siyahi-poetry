@@ -203,6 +203,9 @@ a.toc-item:hover, a.toc-item:focus-visible { color: var(--accent); background: r
 .stanza { margin-bottom: 28px; }
 .stanza:last-child { margin-bottom: 0; }
 .poem-note { font-style: italic; font-size: 13px; color: var(--muted); padding: 8px 16px; border-left: 2px solid var(--divider); margin-bottom: 22px; background: rgba(212,165,116,0.06); }
+.poem-caption { margin: 22px 0 0; padding: 10px 16px 12px; border-left: 2px solid var(--divider); background: rgba(212,165,116,0.06); font-size: 14px; line-height: 1.7; color: var(--muted); }
+.poem-caption p { margin: 6px 0 0; }
+.poem-caption .caption-label { display: block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-light); font-style: normal; }
 .poem-sig { text-align: right; font-style: italic; font-size: 14px; color: var(--muted); margin-top: 28px; letter-spacing: 1px; }
 .poem-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .poem-actions a { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 12px; border: 1px solid rgba(139,69,19,0.22); border-radius: 999px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; background: rgba(253,248,239,0.62); }
@@ -1012,7 +1015,7 @@ body.audiobook-open .reader-tools {
   <div class="cover-year">2023</div>
 </div>
 <div class="collection-stats" aria-label="Collection overview">
-  <div><strong>107</strong><span>poems</span></div>
+  <div><strong>130</strong><span>poems</span></div>
   <div><strong>3</strong><span>languages</span></div>
   <div><strong>7</strong><span>parts</span></div>
   <div><strong>+notes</strong><span>meanings</span></div>
@@ -1186,6 +1189,29 @@ body.audiobook-open .reader-tools {
     <a class="toc-item" href="#poem-106"><span class="toc-num">106</span><span class="toc-name">आखिर जरूरी क्या है?</span><span class="toc-dots"></span></a>
     <a class="toc-item" href="#poem-107"><span class="toc-num">107</span><span class="toc-name">अमेरिका अशी कशी?</span><span class="toc-dots"></span></a>
     <a class="toc-item" href="#poem-108"><span class="toc-num">108</span><span class="toc-name">today’s generation</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-109"><span class="toc-num">109</span><span class="toc-name">दूर उन वादियों में</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-110"><span class="toc-num">110</span><span class="toc-name">कोई लिखता क्यू नहीं?</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-111"><span class="toc-num">111</span><span class="toc-name">हात जोडायला शीक राजा</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-112"><span class="toc-num">112</span><span class="toc-name">जपाच्या माळेतला मणी</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-113"><span class="toc-num">113</span><span class="toc-name">स्वतःलाच स्वतःसमोर</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-114"><span class="toc-num">114</span><span class="toc-name">कहानिया साथ दे गयी</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-115"><span class="toc-num">115</span><span class="toc-name">तो तुम कहा थे?</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-116"><span class="toc-num">116</span><span class="toc-name">गिरने और सम्हलने के बीच</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-117"><span class="toc-num">117</span><span class="toc-name">खैर हम खर्च होने आये थे</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-118"><span class="toc-num">118</span><span class="toc-name">शाम के दरवाजें पर</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-119"><span class="toc-num">119</span><span class="toc-name">संभलकर गिरना</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-120"><span class="toc-num">120</span><span class="toc-name">कविता सुचते कशी?!</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-121"><span class="toc-num">121</span><span class="toc-name">मोहलत चाहता हूँ</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-122"><span class="toc-num">122</span><span class="toc-name">The Attraction Is in the Wandering</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-123"><span class="toc-num">123</span><span class="toc-name">एक गजरा</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-124"><span class="toc-num">124</span><span class="toc-name">Ya Khaish, Ya Khuda</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-125"><span class="toc-num">125</span><span class="toc-name">Kaun Akhir Jaanta Hai</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-126"><span class="toc-num">126</span><span class="toc-name">लेखक घडतो</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-127"><span class="toc-num">127</span><span class="toc-name">I Have Talked to You</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-128"><span class="toc-num">128</span><span class="toc-name">If Your Eyes Couldn’t Speak</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-129"><span class="toc-num">129</span><span class="toc-name">हर एक का वख़्त</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-130"><span class="toc-num">130</span><span class="toc-name">खुल्या आसमंताखाली</span><span class="toc-dots"></span></a>
+    <a class="toc-item" href="#poem-131"><span class="toc-num">131</span><span class="toc-name">Has Your Shadow Grown Older with You?</span><span class="toc-dots"></span></a>
   </div>
 
   <div class="toc-section">
@@ -4123,6 +4149,693 @@ body.audiobook-open .reader-tools {
     </div>
     <div class="poem-sig">&mdash; ssp</div>
     <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DUc9Z0UjpWe/</div>
+  </div>
+
+
+
+  <!-- Poem 109 — Naye Panne (DIdm3IEukHp) -->
+  <div class="poem-block" id="poem-109" data-no-audio>
+    <div class="poem-num">Poem 109</div>
+    <div class="poem-title">दूर उन वादियों में</div>
+    <div class="poem-subtitle">Naye Panne · 2025-04-15</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        दूर उन वादियों में,<br>
+        एक फूल जो गुलाब का है,<br>
+        तुम बस उसे ना तोड़ना।<br>
+        शहर के १०० गुलदस्ते,<br>
+        उसी के सपने देखकर बिकते हैं!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>There are inspirations and dreams for everyone, far away, that let us live our own life with peace and harmony! Don’t let those go away anytime, those hold the key and strengths of our everyday routine. Never pluck those flowers, every flower which gets sold in any bouquet always dreams of living forever on a rare and beautiful mountain!❤️</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DIdm3IEukHp/</div>
+  </div>
+
+
+  <!-- Poem 110 — Naye Panne (DNvKWwSXFVu) -->
+  <div class="poem-block" id="poem-110" data-no-audio>
+    <div class="poem-num">Poem 110</div>
+    <div class="poem-title">कोई लिखता क्यू नहीं?</div>
+    <div class="poem-subtitle">Naye Panne · 2025-08-24</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        सबकी हैं कहानियाँ, सबके कुछ किस्से...<br>
+        मुलाक़ातों की इस भीड़ में, कोई दिखता क्यू नहीं?<br>
+        ख़्वाब सभी देखते, लम्हों पर मुस्कुराते...<br>
+        मंज़िल की घड़ी पर कम्बख़्त, वक़्त रुकता क्यू नहीं?<br>
+        धरती पर लोगो से ज्यादा, है आसमान में तारे...<br>
+        रोशनी सबमें अगर भरी पड़ी,<br>
+        तो हर तारा चमकता क्यू नहीं?<br>
+        अब हर उस इंसान की, है अपनी एक श्रद्धा...<br>
+        भगवान हर जगह अगर,<br>
+        तो कोई झुकता क्यू नहीं?<br>
+        रोज की ही तो बाते है, और रोज की कशमकश...<br>
+        महसूस सब करते मगर,<br>
+        कोई लिखता क्यू नहीं?
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Asking the right questions is the only skill that lets humans survive. Still no matter how much we evolve, some don’t have perfect answers. Sometimes the questions themselves are insightful and tell us much more about humanity. Don’t believe me, go out and collect a few more questions for yourself!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DNvKWwSXFVu/</div>
+  </div>
+
+
+  <!-- Poem 111 — Naye Panne (DN0Uv5H3JaI) -->
+  <div class="poem-block" id="poem-111" data-no-audio>
+    <div class="poem-num">Poem 111</div>
+    <div class="poem-title">हात जोडायला शीक राजा</div>
+    <div class="poem-subtitle">Naye Panne · 2025-08-26</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        तिथवर काय तर, चालू असतात बाकी चोचले...<br>
+        कळायला लागल्यावरच माणूस,<br>
+        कलेचा आधार घेतो.<br>
+        संकटाच्या चाहुलेने मग, देवाची पायरी आठवतो...<br>
+        हात जोडायला शीक राजा,<br>
+        तरच समोरचा प्रसाद देतो!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>There are few sets of rules and patterns how the humans behave, its not completely unpredictable. You don’t need to grow old to be an artist, but to appreciate art you do.</p>
+      <p>If the times are good, you are going to indulge in luxury, obviously. If the times are tough, you are going to be back to necessities. If the you can’t think of anything, you are going to think of god. And if you want something, you are going to put your hands forward, obviously!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DN0Uv5H3JaI/</div>
+  </div>
+
+
+  <!-- Poem 112 — Naye Panne (DOAK5c-jo3H) -->
+  <div class="poem-block" id="poem-112" data-no-audio>
+    <div class="poem-num">Poem 112</div>
+    <div class="poem-title">जपाच्या माळेतला मणी</div>
+    <div class="poem-subtitle">Naye Panne · 2025-08-31</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        देवनामाचं एकच कार्य जो,<br>
+        अनेक वर्षं पार पाडतो,<br>
+        अशा आईच्या त्या जपाच्या माळेतला मणी व्हायचंय...<br>
+        तुझ्या संदर्भाचा वावर,<br>
+        ज्या मनातील श्लोकांमध्ये आहे,<br>
+        अशा त्या गप्पांमध्ये फक्त विलीन व्हायचंय!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>What do you aspire to be? As you grow up the answer keeps changing. You want to be useful. You want to play a part in people’s lives. Even your prayers shape the way you are raised. Your dreams are somehow connected to your faith and your faith is connected to the people you surround yourself with. Think the common dream is just to keep aspiring!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DOAK5c-jo3H/</div>
+  </div>
+
+
+  <!-- Poem 113 — Naye Panne (DQLUJ_bjjIw) -->
+  <div class="poem-block" id="poem-113" data-no-audio>
+    <div class="poem-num">Poem 113</div>
+    <div class="poem-title">स्वतःलाच स्वतःसमोर</div>
+    <div class="poem-subtitle">Naye Panne · 2025-10-24</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        स्वतःलाच स्वतःसमोर बसवता येत<br>
+        उगाचच विनाकारण हसवता येत...<br>
+        कोणाचीच मग गरज लागत नसते<br>
+        अस म्हणून स्वतःला फसवता येत...
+      </div>
+      <div class="stanza">
+        आठवणी जर का कैक असतील,<br>
+        तर शांतता नेमकी गर्दीत नेते...<br>
+        वादळ काय कायम लागत नाही,<br>
+        साधी झुळूक सुद्धा विचारांचा कानोसा घेते...
+      </div>
+      <div class="stanza">
+        चालता चालता सरळ पाय मात्र,<br>
+        भरकटायला एक वाट मागतात...<br>
+        विषय खोल आणि विचार उथळ,<br>
+        परतीच्या वाटेला जणू सार सांगतात...
+      </div>
+      <div class="stanza">
+        सगळ करून बेन मग आपल्या घरी येत,<br>
+        आरशाच्या अस्तित्वात प्रतिबिंब त्याला नेत...<br>
+        शेवटी स्वतःलाच स्वतःसमोर बसवता येत<br>
+        उगाचच विनाकारण हसवता येत...<br>
+        कोणाचीच मग गरज लागत नसते<br>
+        अस म्हणून स्वतःला फसवता येत...
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>How abstract is a thought that ultimately its you which stays with yourself! 👌🏼</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DQLUJ_bjjIw/</div>
+  </div>
+
+
+  <!-- Poem 114 — Naye Panne (DQzvDL3jnUs) -->
+  <div class="poem-block" id="poem-114" data-no-audio>
+    <div class="poem-num">Poem 114</div>
+    <div class="poem-title">कहानिया साथ दे गयी</div>
+    <div class="poem-subtitle">Naye Panne · 2025-11-08</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        कहानिया साथ दे गयी,<br>
+        सबक हालात दे गये!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Just another day, just another street in the season of fall!❤️</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DQzvDL3jnUs/</div>
+  </div>
+
+
+  <!-- Poem 115 — Naye Panne (DREFA1ljs2P) -->
+  <div class="poem-block" id="poem-115" data-no-audio>
+    <div class="poem-num">Poem 115</div>
+    <div class="poem-title">तो तुम कहा थे?</div>
+    <div class="poem-subtitle">Naye Panne · 2025-11-15</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        भगवान बाट रहे थे तो तुम कहा थे...<br>
+        भगवान बट रहे थे तो तुम कहा थे?<br>
+        अब आये हो मतलब जानने आखिर में...<br>
+        जिंदगी कट रही थी तो तुम कहा थे...
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>People who struggle to find purpose all the time, most of the time haven’t believed enough in anything. May it be god, may it be faith or it be yourself! If you have looked enough, found and lived by it, I doubt anyone would wait till the end to follow their heart to achieve living a meaningful life. The meaning most certainly isn’t an absolute thing, completely relative!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DREFA1ljs2P/</div>
+  </div>
+
+
+  <!-- Poem 116 — Naye Panne (DRW-n-oDrKN) -->
+  <div class="poem-block" id="poem-116" data-no-audio>
+    <div class="poem-num">Poem 116</div>
+    <div class="poem-title">गिरने और सम्हलने के बीच</div>
+    <div class="poem-subtitle">Naye Panne · 2025-11-22</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        गुज़ारने और काटने के बीच,<br>
+        वक़्त बीत जाता है...<br>
+        गिरने और सम्हलने के बीच,<br>
+        ज़िन्दगी.
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>You can observe in each phase of life whether its going well or not by letting time be the judge! One can also judge life by looking at actions and experiences.</p>
+      <p>Its always fun to analyze our own journey through an eye of 3rd person.<br>Ask yourself today if time is flying past or you have to think a lot on how to spend it in this phase of yours!?</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DRW-n-oDrKN/</div>
+  </div>
+
+
+  <!-- Poem 117 — Naye Panne (DUADnijjogl) -->
+  <div class="poem-block" id="poem-117" data-no-audio>
+    <div class="poem-num">Poem 117</div>
+    <div class="poem-title">खैर हम खर्च होने आये थे</div>
+    <div class="poem-subtitle">Naye Panne · 2026-01-27</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        खैर हम खर्च होने आये थे,<br>
+        आप छूट देकर चले गये...
+      </div>
+    </div>
+    <div class="poem-caption hi">
+      <span class="caption-label">From the post</span>
+      <p>कहानियो का वो दरबार था,<br>एक सिख लेकर चले गये…!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DUADnijjogl/</div>
+  </div>
+
+
+  <!-- Poem 118 — Naye Panne (DUZrkxEjr2c) -->
+  <div class="poem-block" id="poem-118" data-no-audio>
+    <div class="poem-num">Poem 118</div>
+    <div class="poem-title">शाम के दरवाजें पर</div>
+    <div class="poem-subtitle">Naye Panne · 2026-02-06</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        शाम के दरवाजें पर आप खड़े रेहना...<br>
+        दिन तो यूँ गुज़रने तैयार बैठेगा!
+      </div>
+    </div>
+    <div class="poem-caption hi">
+      <span class="caption-label">From the post</span>
+      <p>दस्तक हम कर दे तो सुनना जरूर,<br>इस लम्हे को गुजरने की इजाजत मत देना!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DUZrkxEjr2c/</div>
+  </div>
+
+
+  <!-- Poem 119 — Naye Panne (DU7TMMyjuHO) -->
+  <div class="poem-block" id="poem-119" data-no-audio>
+    <div class="poem-num">Poem 119</div>
+    <div class="poem-title">संभलकर गिरना</div>
+    <div class="poem-subtitle">Naye Panne · 2026-02-19</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        गिर कर फिर संभलने में उम्र निकल गई...<br>
+        काश कोई संभलकर गिरना सिखा देता!
+      </div>
+    </div>
+    <div class="poem-caption hi">
+      <span class="caption-label">From the post</span>
+      <p>लेकीन वो भूल हो ऐसी…</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DU7TMMyjuHO/</div>
+  </div>
+
+
+  <!-- Poem 120 — Naye Panne (DXO184ijlUM) -->
+  <div class="poem-block" id="poem-120" data-no-audio>
+    <div class="poem-num">Poem 120</div>
+    <div class="poem-title">कविता सुचते कशी?!</div>
+    <div class="poem-subtitle">Naye Panne · 2026-04-17</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        आठवणींची चाहूल,<br>
+        मनात घर करून बसते...<br>
+        मग इतर काही सुचत नसलं,<br>
+        कीच कविता सुचते...
+      </div>
+      <div class="stanza">
+        दूरची ती व्यक्ती...<br>
+        जवळचा तो विचार,<br>
+        नशिबाचा तर्क लावताना,<br>
+        दोघांची एक वाट चुकते...<br>
+        मग इतर काही सुचत नसलं,<br>
+        कीच कविता सुचते...
+      </div>
+      <div class="stanza">
+        तिचे दृश्य जपायला,<br>
+        भेटीची गरज लागत नसते...<br>
+        कितीही वेळ दिला तिने,<br>
+        तरी आमचे काही भागत नसते...<br>
+        कधीतरी वेळ काढून जेव्हा,<br>
+        शेवटी ती समोर येऊन बसते...<br>
+        मग इतर काही सुचणार कसे,<br>
+        फक्त कविता सुचते!
+      </div>
+    </div>
+    <div class="poem-caption mr">
+      <span class="caption-label">From the post</span>
+      <p>कविता सुचते कशी?! तर अशी!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DXO184ijlUM/</div>
+  </div>
+
+
+  <!-- Poem 121 — Naye Panne (DYiwT4fO_V_) -->
+  <div class="poem-block" id="poem-121" data-no-audio>
+    <div class="poem-num">Poem 121</div>
+    <div class="poem-title">मोहलत चाहता हूँ</div>
+    <div class="poem-subtitle">Naye Panne · 2026-05-20</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        मशरूफ़ी में<br>
+        महसूस करने की<br>
+        मोहलत चाहता हूँ...
+      </div>
+      <div class="stanza">
+        बेख़ुदी में<br>
+        बर्दाश्त करने की<br>
+        बरकत चाहता हूँ!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Muddaton ke baad<br>Milti hai jo<br>Meherbani…</p>
+      <p>Sehejta se<br>Samhaalne ki<br>Shakhsiyat chahta hu..!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DYiwT4fO_V_/</div>
+  </div>
+
+
+  <!-- Poem 122 — Naye Panne (DYySdqIOvyV) -->
+  <div class="poem-block" id="poem-122" data-no-audio>
+    <div class="poem-num">Poem 122</div>
+    <div class="poem-title">The Attraction Is in the Wandering</div>
+    <div class="poem-subtitle">Naye Panne · 2026-05-26</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body">
+      <div class="stanza">
+        I Always feel like holding you and keeping you at one place to never unsee. But then something reminds me that the attraction is in the wandering, it is tangled in the uncertainty.
+      </div>
+      <div class="stanza">
+        It glows by the fleeting nature of one’s closeness, and resurfaces every time there’s an absence of that piece which makes your life whole again.
+      </div>
+      <div class="stanza">
+        We envy the grip, we cherish the warmth and we celebrate the vibrance in the air for the brief moment the memory is born!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Possession is a state, till we measure what’s in it, and once we do, we may never recover what made it special!<br>Why not let it be?!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DYySdqIOvyV/</div>
+  </div>
+
+
+  <!-- Poem 123 — Naye Panne (Dci3I8auBtD) -->
+  <div class="poem-block" id="poem-123" data-no-audio>
+    <div class="poem-num">Poem 123</div>
+    <div class="poem-title">एक गजरा</div>
+    <div class="poem-subtitle">Naye Panne · 2026-08-27</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        काही पैशात रस्त्याच्या बाजूला,<br>
+        अगदी सहज एक गजरा मिळतो...<br>
+        मग नकळत, सहजा सहजी,<br>
+        हातात घेताच तो आईची आठवण देतो...
+      </div>
+      <div class="stanza">
+        काय खरं तर त्याची किंमत,<br>
+        पण बघा तरी केवढी हिंमत...<br>
+        माझ्याच घरची मला आठवण करून द्यायचा,<br>
+        ह्या फुलामध्ये अहंकार कुठून येतो?!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Many a times the value of something is what it reminds you of!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/Dci3I8auBtD/</div>
+  </div>
+
+
+  <!-- Poem 124 — Naye Panne (DckiL1hOKIu) -->
+  <div class="poem-block" id="poem-124" data-no-audio>
+    <div class="poem-num">Poem 124</div>
+    <div class="poem-title">Ya Khaish, Ya Khuda</div>
+    <div class="poem-subtitle">Naye Panne · 2026-08-28</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body">
+      <div class="stanza">
+        Agar kisiko awsar mila,<br>
+        Toh kya lagta hai kya karenge?<br>
+        Saamne jab hoga ek sawaal...<br>
+        Ya khaish mil payegi ya khuda khud milega!
+      </div>
+      <div class="stanza">
+        1. Khuda se milkar kya krenge,<br>
+        Khoj toh abhi khaishonki hai...<br>
+        Jab ye kambakht khatam hogi,<br>
+        Tab apne aap mulakat ho hi jaygi!
+      </div>
+      <div class="stanza">
+        2. Inn Khaishonka kya krenge,<br>
+        Jo har din badlti rehti hai...<br>
+        Khuda mil jayega agar,<br>
+        Toh apne aap mukammal lagega!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Which one would you choose?!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DckiL1hOKIu/</div>
+  </div>
+
+
+  <!-- Poem 125 — Naye Panne (DcomFBVmy8R) -->
+  <div class="poem-block" id="poem-125" data-no-audio>
+    <div class="poem-num">Poem 125</div>
+    <div class="poem-title">Kaun Akhir Jaanta Hai</div>
+    <div class="poem-subtitle">Naye Panne · 2026-08-29</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body">
+      <div class="stanza">
+        Kitno ne hai likha hua,<br>
+        Kaun aakar padhta hai?<br>
+        Kitne aakar padh gaye,<br>
+        Kaun akhir ja likhta hai...
+      </div>
+      <div class="stanza">
+        Soch lo samajh lo,<br>
+        Bekar ki baat thodi hai...<br>
+        Kitne padh likh gaye,<br>
+        Kaun akhir jaanta hai!
+      </div>
+      <div class="stanza">
+        Sawal kabhi aisa ata hai<br>
+        Kaun aagey badh gye,<br>
+        Sawal yebhi umda khair,<br>
+        Kaun piche chhut gaye...
+      </div>
+      <div class="stanza">
+        Jawab har ek ka alag,<br>
+        Sikka dono taraf uchhlta,<br>
+        EK hi palda chunta ho jo,<br>
+        Insan aisa ek nahi nikalta!
+      </div>
+      <div class="stanza">
+        Kyu nahi phir suljha sabkuch,<br>
+        Kaunsi khoj hai ye kayam...<br>
+        Kis maqsad se jee raha insan,<br>
+        Jab ki ek sirf maut hai kayam...
+      </div>
+      <div class="stanza">
+        Kya na janne mein hi bhalai,<br>
+        Mushkil ye raaz aur dilkash tanhai...<br>
+        Mubahrak baat usey de dijiye,<br>
+        Jisne khoob ye paheli hai banayi!
+      </div>
+      <div class="stanza">
+        Aap aur hum mein, kya hai fark...<br>
+        Ab Sabhi wakht ke saamne peshgarz...<br>
+        Apni gawahi wo hargiz dekar,<br>
+        Kisi aur ki dawa ka baenge ab marz!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Kitne padh likh gaye, phir bhi kaun jaanta hai!❤️</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DcomFBVmy8R/</div>
+  </div>
+
+
+  <!-- Poem 126 — Naye Panne (DdQQjLHDlLY) -->
+  <div class="poem-block" id="poem-126" data-no-audio>
+    <div class="poem-num">Poem 126</div>
+    <div class="poem-title">लेखक घडतो</div>
+    <div class="poem-subtitle">Naye Panne · 2026-09-14</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        जगायला सोबत लागते...<br>
+        की सोबतीला जग लागतं?<br>
+        फार काही लागत नाही खरं तर...<br>
+        एक गुंतलेल मन लागतं!
+      </div>
+      <div class="stanza">
+        आणि बरं ते कशात,<br>
+        याचा पत्ता नेहमी लागत नाही...<br>
+        एका गोष्टीत फार वेळ अडकून,<br>
+        याचे कधी भागत नाही...
+      </div>
+      <div class="stanza">
+        सतत चमकायला काय,<br>
+        प्रत्येकात एक सूर्य नसतो...<br>
+        डोळे स्थिरावले कीच जाणवतं,<br>
+        की तारा सुद्धा लुकलुकत असतो...
+      </div>
+      <div class="stanza">
+        त्याच्याकडे एकटक पहात मग,<br>
+        जवळच्या पेचांचा विसर पाडतो...<br>
+        आलेले विचार मग फेकायचे कुठे?<br>
+        या नादात मग लेखक घडतो!
+      </div>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DdQQjLHDlLY/</div>
+  </div>
+
+
+  <!-- Poem 127 — Naye Panne (Dedj6qwu_in) -->
+  <div class="poem-block" id="poem-127" data-no-audio>
+    <div class="poem-num">Poem 127</div>
+    <div class="poem-title">I Have Talked to You</div>
+    <div class="poem-subtitle">Naye Panne · 2026-10-14</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body">
+      <div class="stanza">
+        I have talked to you more than I have talked to you.
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Sometimes, the conversations we have with someone in our heads outnumber the ones we’ve ever had with them in real life. We imagine what we would say, what they might say back, and all the conversations that never happened. And somewhere along the way, the conversations we imagined begin to feel just as real as the ones we lived.</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/Dedj6qwu_in/</div>
+  </div>
+
+
+  <!-- Poem 128 — Naye Panne (Deiwd8Iu9TV) -->
+  <div class="poem-block" id="poem-128" data-no-audio>
+    <div class="poem-num">Poem 128</div>
+    <div class="poem-title">If Your Eyes Couldn’t Speak</div>
+    <div class="poem-subtitle">Naye Panne · 2026-10-16</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body">
+      <div class="stanza">
+        You wouldn’t be so quiet,<br>
+        if your eyes couldn’t speak!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Silence isn’t necessarily an absence of words. At times for communication the words aren’t necessary at all. In fact the most expressive moments in life are the ones which are felt silently, that’s quite amazing!</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/Deiwd8Iu9TV/</div>
+  </div>
+
+
+  <!-- Poem 129 — Naye Panne (Den4vqluID2) -->
+  <div class="poem-block" id="poem-129" data-no-audio>
+    <div class="poem-num">Poem 129</div>
+    <div class="poem-title">हर एक का वख़्त</div>
+    <div class="poem-subtitle">Naye Panne · 2026-10-18</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body hi">
+      <div class="stanza">
+        हर एक का वख़्त क्या,<br>
+        एक ही साथ चलता है?<br>
+        हसीन हो या मायूस लम्हा,<br>
+        क्या साथ ही गुज़रता है?<br>
+        इतनी अगर है बराबरी,<br>
+        तो किस बात की ये शिकायत?<br>
+        शायद जो वाक़िफ़ हो,<br>
+        उसकी एहमियत से...<br>
+        उन्हीं के पास रहता है,<br>
+        और उन्हीं को मिलता है!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Perhaps time has always been fair in its passing, but never in the way we experience it. A moment of joy and a moment of despair may both pass us by, yet one feels fleeting while the other feels endless. Maybe the difference lies not in how much time we are given, but in how deeply we recognise its worth. After all, time may pass through everyone, but perhaps it truly stays only with those who know how to be present in it.</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/Den4vqluID2/</div>
+  </div>
+
+
+  <!-- Poem 130 — Naye Panne (DeyJR9-jucH) -->
+  <div class="poem-block" id="poem-130" data-no-audio>
+    <div class="poem-num">Poem 130</div>
+    <div class="poem-title">खुल्या आसमंताखाली</div>
+    <div class="poem-subtitle">Naye Panne · 2026-10-22</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body mr">
+      <div class="stanza">
+        ४ भिंतींची सोय माणसाने बहुतेक,<br>
+        मोठेपणाची हौस भागावी म्हणून केली असावी...<br>
+        पण खुल्या आसमंताखाली कधी<br>
+        संधी मिळाली तर बसून पहा...<br>
+        लहान व्हायचे नशीब कदाचित,<br>
+        पुन्हा एकदा अनुभवता येईल!
+      </div>
+      <div class="stanza">
+        ताऱ्यांचा पसारा इतका की,<br>
+        ढगांना ही आवरत नाही...<br>
+        नक्षत्रांचे देणे फेडताना ते,<br>
+        चंद्राला ही घाबरत नाहीत...
+      </div>
+      <div class="stanza">
+        इतक्या दूर राहून सुद्धा,<br>
+        इतके कसे बरं चमकतात?<br>
+        माझ्या भाग्यातील पुसटश्या रेखा,<br>
+        त्यांनाच कशा काय उमगतात?
+      </div>
+      <div class="stanza">
+        किती ही निरखून पाहिले जरी,<br>
+        तरी राग मानत नाहीत...<br>
+        रोज एकमेकांभोवती फिरतात,<br>
+        रात्रीस एकटे सोडत नाहीत...
+      </div>
+      <div class="stanza">
+        त्यांच्या मनात एक फक्त,<br>
+        सूर्याचा मात्र धाक असतो...<br>
+        अमावस्येला पहाल तर,<br>
+        चंद्र सुद्धा त्यांच्यावर रुसतो...
+      </div>
+      <div class="stanza">
+        तरी बघा धीर न सोडता,<br>
+        ते पुन्हा सर्वांना जमवतात...<br>
+        नेमका डोळा लागायची देरी,<br>
+        साखरझोपेत मग पटकन हरवतात!
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Sometimes, all you need is to sit beneath an open sky and let yourself feel small. Not insignificant, just small enough to realise that there is something beautiful about being a tiny part of something so vast.<br>And then you look at the stars. So far away, yet somehow so familiar. You wonder how they keep each other company through the night, what makes them shine so effortlessly, and whether they know something about our lives that we don’t. They gather every night, only to disappear with the arrival of the sun, and return the next night as if nothing ever happened.<br>Perhaps that’s the beauty of looking up at the sky. It doesn’t necessarily give you answers. It just leaves you with questions that make you feel a little more alive, a little more humble, and a little more at peace with being human.</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/DeyJR9-jucH/</div>
+  </div>
+
+
+  <!-- Poem 131 — Naye Panne (De7kG-_N7DI) -->
+  <div class="poem-block" id="poem-131" data-no-audio>
+    <div class="poem-num">Poem 131</div>
+    <div class="poem-title">Has Your Shadow Grown Older with You?</div>
+    <div class="poem-subtitle">Naye Panne · 2026-10-25</div>
+    <div class="poem-rule"></div>
+    <div class="poem-body">
+      <div class="stanza">
+        Has your shadow grown older with you?
+      </div>
+    </div>
+    <div class="poem-caption">
+      <span class="caption-label">From the post</span>
+      <p>Imagine sitting in the same place since childhood, with the luxury of returning to it every day, every month, or every year.</p>
+      <p>There would always be a shadow cast upon the same wall or floor. And as you grew older, so would your shadow. It would change its shape with you, bearing witness to the passage of time without ever having to leave its place.</p>
+      <p>I wonder how many people today have retained such shadows.</p>
+      <p>In the ever-changing nature of what we call our “home”, we move from one place to another, casting our shadows in fragments across spaces that rarely remain ours for long.</p>
+      <p>Our shadows follow us everywhere, yet perhaps very few of them stay long enough to grow old with us.</p>
+      <p>I wonder if anyone still has a shadow that remembers them as a child.</p>
+    </div>
+    <div class="poem-sig">&mdash; ssp</div>
+    <div class="poem-meaning">A later page from the same notebook. Source archive: https://www.instagram.com/p/De7kG-_N7DI/</div>
   </div>
 
 

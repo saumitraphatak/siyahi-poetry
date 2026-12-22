@@ -59,6 +59,15 @@ def page(poem, prev, nxt):
     _a = (AUDIO or {}).get(pid, {})
     _voice = _a.get("voice", "")
     voice_bit = f' <span class="pp-audio-voice">· Read by {e(_voice)}</span>' if _voice else ""
+    # Only poems with a recording in the audio manifest get a player (new poems have none yet).
+    audio_block = (
+        f'''<div class="pp-audio">
+        <span class="pp-audio-label">🎧 Listen to this poem{voice_bit}</span>
+        <audio controls preload="none" src="../assets/audio/poems/poem-{num}.mp3"></audio>
+        <a class="pp-audio-all" href="../book.html#listen">▶ Or play the whole collection as one audiobook</a>
+      </div>'''
+        if pid in (AUDIO or {}) else ""
+    )
     lang_tags = " ".join(f'<span class="pp-lang">{e(l.title())}</span>' for l in langs)
     jsonld = json.dumps({
         "@context": "https://schema.org",
@@ -117,11 +126,7 @@ def page(poem, prev, nxt):
       {f'<p class="pp-subtitle">{e(subtitle)}</p>' if subtitle else ''}
       <div class="pp-langs">{lang_tags}</div>
       {content}
-      <div class="pp-audio">
-        <span class="pp-audio-label">🎧 Listen to this poem{voice_bit}</span>
-        <audio controls preload="none" src="../assets/audio/poems/poem-{num}.mp3"></audio>
-        <a class="pp-audio-all" href="../book.html#listen">▶ Or play the whole collection as one audiobook</a>
-      </div>
+      {audio_block}
       {meaning_block}
       <p class="pp-cta"><a href="../index.html#{pid}">Read in the full collection →</a></p>
       <nav class="pp-nav">{prev_html}{next_html}</nav>
