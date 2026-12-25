@@ -9,7 +9,7 @@
  * BUILD is rewritten by scripts/build_poem_pages.py on every rebuild, so a new
  * build makes phones fetch a fresh offline copy. Do not edit it by hand.
  */
-const BUILD = '3d47d191a7';
+const BUILD = '338d14607c';
 const CACHE = `siyahi-${BUILD}`;
 const FONT_CACHE = 'siyahi-fonts-v1';
 
