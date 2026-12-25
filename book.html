@@ -593,6 +593,7 @@ body { transition: background-color 1.4s ease; }
 @media (max-width: 860px) {
   .side-nav-stack { display: none; }
   .ribbon { right: 0; width: 14px; }
+  .ribbon::after { border-left-width: 7px; border-right-width: 7px; }  /* tail matches the narrower ribbon (was 6px wider than the page) */
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -627,6 +628,13 @@ body { transition: background-color 1.4s ease; }
   }
   .book-site-header {
     min-height: 58px;
+    gap: 12px;
+  }
+  .book-header-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 12px;
   }
   .book-site-mark {
     width: 34px;
