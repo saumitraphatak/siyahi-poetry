@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "book.html"
 OUTPUT = ROOT / "js" / "poems-data.js"
 
-ENGLISH = {30, 36, 37, 54, 62, 81, 86, 93, 100, 101, 102, 103, 104}
+ENGLISH = {30, 36, 37, 54, 62, 81, 86, 93, 101, 102, 103, 104}
 ENGLISH.update({122, 127, 128, 131})
 MARATHI = {38, 47, 53, 54, 57, 58, 80, 82, 97}
 MARATHI.update({107, 108, 111, 112, 113, 120, 123, 126, 130})
@@ -102,8 +102,8 @@ def main():
         for node in soup.select(".aph-item")
     ]
 
-    if len(poems) != 130:
-        raise RuntimeError(f"Expected 130 poems, found {len(poems)}")
+    if len(poems) != 129:
+        raise RuntimeError(f"Expected 129 poems, found {len(poems)}")
 
     payload = {
         "poems": poems,
