@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Siyahi — Poems by Saumitra S. Phatak",
+  "short_name": "Siyahi",
+  "description": "Poems in Hindi, Marathi and English by Saumitra S. Phatak. Every poem readable offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e9",
+  "theme_color": "#18242d",
+  "categories": ["books", "entertainment"],
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "All poems", "url": "./index.html#archive", "icons": [{ "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Book view", "url": "./book.html", "icons": [{ "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Audiobook", "url": "./book.html#listen", "icons": [{ "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

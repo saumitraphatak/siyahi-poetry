@@ -94,3 +94,10 @@ Requires `beautifulsoup4` (already available via the Anaconda Python on this mac
 - Each carries `data-no-audio` on its `.poem-block` (no recording yet; the audiobook playlist skips these, and the reader/poem pages hide the player when the audio manifest has no entry).
 - The post caption, where there was one, sits in a `.poem-caption` block after the poem body. Keep it with the poem; some poems need it for context.
 - When a recording is added, add it to `assets/audio/poems/manifest.json` and remove `data-no-audio` from that block.
+
+## Phone app (installable web app)
+
+- `manifest.webmanifest`, `sw.js`, `js/pwa.js`, `app.html` and `assets/app/*` make the site installable on phones (Add to Home Screen / Install app) and readable offline. No app store involved.
+- `sw.js`: pages/CSS/JS are network-first with an offline fallback; images and Google Fonts are cache-first; mp3 and PDF are not intercepted. On install it saves every page in `sitemap.xml`.
+- `scripts/build_poem_pages.py` rewrites `const BUILD = '...'` in `sw.js` from a hash of the content, so installed copies refresh after each rebuild. It also puts the app tags in every poem page.
+- Hand-written pages carry the app tags between `<!-- pwa -->` and `<!-- /pwa -->`. Add the same block to any new page.

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WF3JRW8YEQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WF3JRW8YEQ');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get the app | Siyahi</title>
+  <meta name="description" content="Install Siyahi on your phone: every poem on your home screen, readable offline. Free, no app store needed.">
+  <meta name="author" content="Saumitra S. Phatak">
+  <meta name="theme-color" content="#18242d">
+  <link rel="canonical" href="https://saumitraphatak.github.io/siyahi-poetry/app.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Siyahi on your phone">
+  <meta property="og:description" content="Every poem on your home screen, readable offline. Free, no app store needed.">
+  <meta property="og:url" content="https://saumitraphatak.github.io/siyahi-poetry/app.html">
+  <meta property="og:site_name" content="Siyahi">
+  <meta property="og:image" content="https://saumitraphatak.github.io/siyahi-poetry/assets/siyahi-cover.png">
+  <!-- pwa -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Siyahi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <script src="js/pwa.js" defer></script>
+  <!-- /pwa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .app-page { max-width: 760px; margin: 0 auto; padding: clamp(40px, 7vw, 80px) clamp(20px, 5vw, 48px) clamp(56px, 8vw, 96px); }
+    .app-hero { display: flex; gap: 22px; align-items: center; }
+    .app-hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 28px var(--shadow); flex: none; }
+    .app-hero h1 { margin: 0; font: 500 clamp(36px, 6vw, 56px)/1.05 var(--serif); }
+    .app-hero p { margin: 8px 0 0; color: var(--ink-soft); font: 400 18px/1.55 var(--serif); }
+    .app-card { margin-top: 22px; padding: 22px clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .app-card h2 { margin: 0 0 10px; font: 600 13px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+    .app-card ol, .app-card ul { margin: 0; padding-left: 1.25em; font: 400 17px/1.7 var(--serif); }
+    .app-card p { margin: 0; font: 400 17px/1.65 var(--serif); }
+    .app-card li + li { margin-top: 4px; }
+    .app-install { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 24px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 600 16px/1 var(--sans); cursor: pointer; }
+    .app-install:hover, .app-install:focus-visible { background: #812d29; outline: 0; }
+    .app-done { border-color: var(--green); }
+    .app-done h2 { color: var(--green); }
+    .app-key { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font: 500 14px/1.5 var(--sans); }
+    @media (max-width: 560px) { .app-hero { flex-direction: column; align-items: flex-start; gap: 16px; } .app-hero img { width: 76px; height: 76px; border-radius: 18px; } }
+    .app-note { margin-top: 22px; color: var(--ink-soft); font: 400 14px/1.6 var(--sans); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Siyahi home">
+      <span class="brand-mark" aria-hidden="true">सि</span>
+      <span>
+        <strong>Siyahi</strong>
+        <small>सियाही</small>
+      </span>
+    </a>
+    <nav class="header-actions" aria-label="Primary navigation">
+      <a href="index.html#archive">Poems</a>
+      <a href="book.html">Book view</a>
+      <a href="stories/index.html">Stories</a>
+    </nav>
+  </header>
+
+  <main class="app-page">
+    <section class="app-hero">
+      <img src="assets/app/icon-192.png" alt="" width="96" height="96">
+      <div>
+        <h1>Siyahi on your phone</h1>
+        <p>Every poem on your home screen, readable even with no signal. Free, and no app store needed.</p>
+      </div>
+    </section>
+
+    <button class="app-install" type="button" data-pwa-install hidden>📲 Install Siyahi</button>
+
+    <section class="app-card app-done" data-pwa-installed hidden>
+      <h2>You're in the app</h2>
+      <p>Siyahi is installed. Poems you open are saved on this phone, so they keep working offline.</p>
+    </section>
+
+    <section class="app-card" data-pwa-ios hidden>
+      <h2>On iPhone or iPad</h2>
+      <ol>
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap the <span class="app-key">Share</span> button (the square with an arrow).</li>
+        <li>Scroll down and tap <span class="app-key">Add to Home Screen</span>, then <span class="app-key">Add</span>.</li>
+      </ol>
+    </section>
+
+    <section class="app-card" data-pwa-android hidden>
+      <h2>On Android</h2>
+      <ol>
+        <li>Open this page in <strong>Chrome</strong>.</li>
+        <li>Tap the <span class="app-key">⋮</span> menu at the top right.</li>
+        <li>Tap <span class="app-key">Install app</span> (or <span class="app-key">Add to Home screen</span>).</li>
+      </ol>
+    </section>
+
+    <section class="app-card" data-pwa-desktop hidden>
+      <h2>On your phone</h2>
+      <p>Open <strong>saumitraphatak.github.io/siyahi-poetry/app.html</strong> on your phone and follow the steps there. On a computer, Chrome and Edge show an install icon at the right end of the address bar.</p>
+    </section>
+
+    <section class="app-card">
+      <h2>What you get</h2>
+      <ul>
+        <li>All poems, the book view and the stories, saved for offline reading.</li>
+        <li>Opens full-screen from your home screen, like any other app.</li>
+        <li>New poems arrive on their own the next time you open it online.</li>
+        <li>Audio recitations play when you're online.</li>
+      </ul>
+    </section>
+
+    <p class="app-note">Siyahi is a web app: it installs straight from the browser and takes almost no space. To remove it, press and hold its icon and choose Remove.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Siyahi</strong> by Saumitra S. Phatak</p>
+    <p><a href="index.html">All poems</a> &middot; <a href="book.html">Book edition</a></p>
+  </footer>
+</body>
+</html>

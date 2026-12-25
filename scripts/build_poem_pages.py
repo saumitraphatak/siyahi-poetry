@@ -98,6 +98,14 @@ def page(poem, prev, nxt):
   <meta name="author" content="Saumitra S. Phatak">
   <meta name="theme-color" content="#18242d">
   <link rel="canonical" href="{url}">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/app/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Siyahi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <script src="../js/pwa.js" defer></script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="{e(title)} — Siyahi">
   <meta property="og:description" content="{e(desc)}">
@@ -153,7 +161,7 @@ def main():
 
     # Sitemap: homepage, book, stories, poems
     urls = [(BASE + "/", "1.0"), (BASE + "/book.html", "0.8"),
-            (BASE + "/stories/index.html", "0.6")]
+            (BASE + "/stories/index.html", "0.6"), (BASE + "/app.html", "0.4")]
     for s in sorted(glob.glob("stories/*.html")):
         if os.path.basename(s) != "index.html":
             urls.append((f"{BASE}/{s}", "0.5"))
@@ -167,6 +175,20 @@ def main():
         '<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">\n'.replace("sitemap.org","sitemaps.org")
         + body + "\n</urlset>\n")
     print(f"sitemap: {len(urls)} urls")
+
+    # Phone app: give the service worker a new BUILD id whenever content changes,
+    # so installed copies fetch the new poems for offline reading.
+    if os.path.exists("sw.js"):
+        import hashlib, re as _re
+        h = hashlib.sha1(open("js/poems-data.js", "rb").read())
+        for p in poems:
+            h.update(open(f"poems/{p['id']}.html", "rb").read())
+        build = h.hexdigest()[:10]
+        sw = open("sw.js", encoding="utf-8").read()
+        sw2 = _re.sub(r"const BUILD = '[^']*';", f"const BUILD = '{build}';", sw, count=1)
+        if sw2 != sw:
+            open("sw.js", "w", encoding="utf-8").write(sw2)
+        print(f"sw.js build: {build}")
 
 if __name__ == "__main__":
     main()

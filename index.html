@@ -58,6 +58,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- pwa -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Siyahi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <script src="js/pwa.js" defer></script>
+  <!-- /pwa -->
 </head>
 <body>
   <a class="skip-link" href="#archive">Skip to poems</a>
@@ -222,11 +232,16 @@
         <span class="arrow">&#8681;</span> Download the collection (PDF)
       </a>
     </section>
+
+    <section class="downloads-strip app-strip" aria-label="Phone app">
+      <p><strong>📱 Siyahi on your phone.</strong> Install it as an app: every poem on your home screen, readable even with no signal. Free, no app store.</p>
+      <a class="download-link" href="app.html"><span class="arrow">📲</span> Get the app</a>
+    </section>
   </main>
 
   <footer class="site-footer">
     <p><strong>Siyahi</strong> by Saumitra S. Phatak</p>
-    <p>Original poems in Hindi, Marathi, and English. &middot; <a href="stories/index.html">Read the stories</a></p>
+    <p>Original poems in Hindi, Marathi, and English. &middot; <a href="stories/index.html">Read the stories</a> &middot; <a href="app.html">Get the app</a></p>
     <a href="book.html">Open the complete book edition</a>
     <p class="cross-site">Also by the author: <a href="https://saumitraphatak.github.io/curious-writings/">Curious Writings</a> · <a href="https://amotoolkit.com" target="_blank" rel="noopener">AMO Toolkit</a> · <a href="https://saumitraphatak.github.io/realworld-academy/" target="_blank" rel="noopener">RealWorld Academy</a> · <a href="https://www.curious96.com" target="_blank" rel="noopener">curious96</a></p>
   </footer>
