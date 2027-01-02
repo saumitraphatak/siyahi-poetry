@@ -1059,7 +1059,8 @@ h1 {
   background: var(--line);
 }
 
-.reader-content .poem-note {
+.reader-content .poem-note,
+.pp-poem .poem-note {
   margin: 0 0 24px;
   padding: 10px 14px;
   border-left: 2px solid var(--gold);

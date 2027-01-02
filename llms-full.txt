@@ -31,7 +31,7 @@ Language labels overlap. “Bhai” is intentionally present in Hindi, Marathi, 
 | 56–93 | Zindagi — life and philosophy |
 | 94–99 | Samaj — society |
 | 100–104 | English Verses — identity and reflection |
-| 105–108 | Naye Panne — newer poems |
+| 105–131 | Naye Panne — newer poems |
 
 ## Technical structure
 
